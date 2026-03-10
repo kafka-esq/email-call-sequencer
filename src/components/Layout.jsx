@@ -1,17 +1,18 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
-import { ListChecks, GitBranch } from 'lucide-react'
-import DataBackup from './DataBackup.jsx'
+import { ListChecks, GitBranch, Users, Tag, Settings } from 'lucide-react'
 
 const NAV = [
-  { to: '/sequences', label: 'Sequences', Icon: GitBranch },
-  { to: '/tasks',     label: 'Tasks',     Icon: ListChecks },
+  { to: '/tasks',        label: 'Tasks',        Icon: ListChecks },
+  { to: '/sequences',    label: 'Sequences',    Icon: GitBranch },
+  { to: '/contacts',     label: 'Contacts',     Icon: Users },
+  { to: '/placeholders', label: 'Placeholders', Icon: Tag },
+  { to: '/settings',     label: 'Settings',     Icon: Settings },
 ]
 
 export default function Layout({ children }) {
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Top nav */}
       <header className="sticky top-0 z-40 border-b border-gray-800 bg-gray-950/90 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 flex items-center gap-6 h-14">
           <span className="text-brand-400 font-bold tracking-tight text-lg select-none">
@@ -39,12 +40,10 @@ export default function Layout({ children }) {
             <span className="text-xs text-gray-700 hidden md:block">
               All data stored locally in your browser
             </span>
-            <DataBackup />
           </div>
         </div>
       </header>
 
-      {/* Page content */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
         {children}
       </main>
